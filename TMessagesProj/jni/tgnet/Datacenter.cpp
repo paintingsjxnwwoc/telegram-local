@@ -1505,20 +1505,13 @@ TL_help_configSimple *Datacenter::decodeSimpleConfig(NativeByteBuffer *buffer) {
     }
 
     static std::string public_key =
-            "-----BEGIN RSA PUBLIC KEY-----
-"
-"MIIBCgKCAQEAuuKRz7WmGfpu3JPP2Yo36oDNxZQrBaOJsDx5q21gUbujRnQPjp3S
-"
-"m8kZhgZZtzlKHJszeuxi1D8MfYgNv2vkoOUWTXXVZN/ib5zox6U7gp1mb9gQrcbf
-"
-"n4Q70U4oegpJeLBKW102UBEqbh1vKOYbmdYu76tZsp+VW/uIyFE7IHQ5yasflLNr
-"
-"XxUQxK02djSff4su50f38doPG8YCTxpXLlzDybBmjvp5vwii6iv2gAh9Ya5TAnRs
-"
-"vTedI3zqVl7QPi+ekvgAu3KA5b29aVhiBASNVuBKu1dCxwZVm9QkwJ1AGoi6q/Kk
-"
-"9ggmq5uFDa3nvTCLFkH+uIuNv0x4oemfEQIDAQAB
-"
+            "-----BEGIN RSA PUBLIC KEY-----\n"
+"MIIBCgKCAQEAuuKRz7WmGfpu3JPP2Yo36oDNxZQrBaOJsDx5q21gUbujRnQPjp3S\n"
+"m8kZhgZZtzlKHJszeuxi1D8MfYgNv2vkoOUWTXXVZN/ib5zox6U7gp1mb9gQrcbf\n"
+"n4Q70U4oegpJeLBKW102UBEqbh1vKOYbmdYu76tZsp+VW/uIyFE7IHQ5yasflLNr\n"
+"XxUQxK02djSff4su50f38doPG8YCTxpXLlzDybBmjvp5vwii6iv2gAh9Ya5TAnRs\n"
+"vTedI3zqVl7QPi+ekvgAu3KA5b29aVhiBASNVuBKu1dCxwZVm9QkwJ1AGoi6q/Kk\n"
+"9ggmq5uFDa3nvTCLFkH+uIuNv0x4oemfEQIDAQAB\n"
 "-----END RSA PUBLIC KEY-----";
 
     BIO *keyBio = BIO_new(BIO_s_mem());
