@@ -20,13 +20,11 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install required SDK, NDK and CMake
+      - name: Install SDK 36, NDK 27.2 and CMake
         run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+          SDKMGR=$(find $ANDROID_HOME/cmdline-tools -name sdkmanager | head -n 1)
+          yes | $SDKMGR --licenses || true
+          $SDKMGR "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
 
       - name: Setup Gradle Cache
         uses: gradle/actions/setup-gradle@v4
@@ -35,10 +33,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build armeabi-v7a Debug APK
-        run: ./gradlew assembleArmeabi_v7aDebug --stacktrace
+        run: ./gradlew assembleAfatDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Telegram-Local-armeabi-v7a
-          path: TMessagesProj_App/build/outputs/apk/armeabi_v7a/debug/*.apk
+          path: TMessagesProj_App/build/outputs/apk/**/*.apk
