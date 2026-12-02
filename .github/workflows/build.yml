@@ -28,14 +28,17 @@ jobs:
           yes | sdkmanager --licenses || true
           sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
 
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build Debug APK
-        run: ./gradlew assembleAfatDebug --stacktrace
+      - name: Build armeabi-v7a Debug APK
+        run: ./gradlew assembleArmeabi_v7aDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Telegram-Local-Debug
-          path: TMessagesProj_App/build/outputs/apk/afat/debug/*.apk
+          name: Telegram-Local-armeabi-v7a
+          path: TMessagesProj_App/build/outputs/apk/armeabi_v7a/debug/*.apk
